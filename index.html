@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10091e"><link rel="manifest" href="manifest.webmanifest">
+<title>DIP PANEL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090611;color:#f8f3ff;font:15px system-ui;padding:18px;background-image:radial-gradient(ellipse at top,#35115a,#090611 58%)}.app{max-width:560px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center}.logo{font-size:32px;font-weight:950;font-style:italic}.logo span{color:#c45cff}.pill{font-size:10px;border:1px solid #7943b7;border-radius:30px;padding:6px 9px;color:#d9b7ff}.sub{color:#bcb0d0;font-size:12px;margin:4px 0 18px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px}.tab,button,select{background:#1a102b;color:#fff;border:1px solid #56317d;border-radius:11px;padding:11px;font-weight:700}.tab.active{background:linear-gradient(120deg,#7b22c9,#30105b);border-color:#d56aff}.page{display:none;background:#130d20;border:1px solid #57327c;border-radius:16px;padding:15px;box-shadow:0 0 22px #9e32e833}.page.active{display:block}h2{margin:3px 0 14px;font-size:20px}.card{background:#0d0917;border:1px solid #342149;border-radius:12px;padding:13px;margin:10px 0}.line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}.line label{font-weight:650}input[type=range]{width:54%;accent-color:#c04dff}output{color:#dba5ff;font-weight:800;min-width:28px;text-align:right}select{max-width:58%}.preset{display:flex;justify-content:space-between;align-items:center;gap:8px}.preset button{padding:8px}.hint{font-size:12px;color:#b7a9c9;line-height:1.5}.check{display:flex;gap:10px;align-items:center;margin:12px 0}.check input{accent-color:#b344f5;width:18px;height:18px}.primary{width:100%;background:linear-gradient(90deg,#8425d4,#4c1a91);border:0;margin-top:8px}.foot{text-align:center;color:#8d7da2;font-size:11px;margin:15px 0}.result{color:#9bffcf;font-size:13px;min-height:20px;margin-top:10px}
+</style></head>
+<body><main class="app">
+<header class="head"><div class="logo">👑 DIP <span>PANEL</span></div><div class="pill">ANDROID COMPANION</div></header>
+<div class="sub">Free Fire settings helper · Personal setup</div>
+<div class="tabs">
+<button class="tab active" data-p="sens">🎯 Sensitivity</button><button class="tab" data-p="hud">🕹 HUD Guide</button><button class="tab" data-p="perf">⚡ Performance</button>
+</div>
+<section class="page active" id="sens"><h2>Sensitivity Setup</h2><p class="hint">এগুলো নিজের ফোন ও খেলার ধরন অনুযায়ী সামঞ্জস্য করো। সেটিংস গেমে নিজে গিয়ে বসাতে হবে।</p>
+<div id="sliders"></div><div class="line"><label>Preset</label><select id="preset"><option value="balanced">Balanced</option><option value="steady">Steady Aim</option><option value="fast">Fast Swipe</option></select></div><button class="primary" id="apply">Show my settings</button><div class="result" id="sensResult"></div></section>
+<section class="page" id="hud"><h2>Custom HUD Guide</h2><p class="hint">নিজের আরামের জন্য বাটনের অবস্থান ও সাইজ ঠিক করো। নিচেরগুলো চেকলিস্ট।</p>
+<div class="card"><label class="check"><input type="checkbox"> Fire button সহজে পৌঁছায়</label><label class="check"><input type="checkbox"> Joystick-এ আঙুল আরামদায়ক</label><label class="check"><input type="checkbox"> Scope ও jump আলাদা রাখা</label><label class="check"><input type="checkbox"> Training Ground-এ পরীক্ষা করা</label></div><button class="primary" id="hudDone">Save checklist progress</button><div class="result" id="hudResult"></div></section>
+<section class="page" id="perf"><h2>Performance Checklist</h2><div class="card"><label class="check"><input type="checkbox"> অপ্রয়োজনীয় background app বন্ধ</label><label class="check"><input type="checkbox"> পর্যাপ্ত storage খালি রাখা</label><label class="check"><input type="checkbox"> Stable Wi-Fi / mobile network ব্যবহার</label><label class="check"><input type="checkbox"> ফোন অতিরিক্ত গরম হলে বিরতি</label><label class="check"><input type="checkbox"> Game-এর supported graphics/FPS option বাছাই</label></div><div class="line"><label>Graphics preference</label><select id="graphics"><option>Smooth</option><option>Standard</option><option>High (if supported)</option></select></div><button class="primary" id="perfDone">Save preferences</button><div class="result" id="perfResult"></div></section>
+<div class="foot">DIP PANEL · Companion utility · Not affiliated with Garena</div>
+</main>
+<script>
+const defs=[['General',90],['Red Dot',85],['2x Scope',80],['4x Scope',75],['Sniper Scope',50],['Free Look',70]];
+const holder=document.getElementById('sliders');
+defs.forEach(([n,v],i)=>{let d=document.createElement('div');d.className='line';d.innerHTML=`<label>${n}</label><input aria-label="${n}" type="range" min="0" max="100" value="${v}" id="s${i}"><output id="o${i}">${v}</output>`;holder.appendChild(d);d.querySelector('input').addEventListener('input',e=>document.getElementById('o'+i).value=e.target.value)});
+const presets={balanced:[90,85,80,75,50,70],steady:[78,72,68,62,42,60],fast:[100,95,90,85,60,80]};
+document.getElementById('preset').onchange=e=>presets[e.target.value].forEach((v,i)=>{document.getElementById('s'+i).value=v;document.getElementById('o'+i).value=v});
+document.getElementById('apply').onclick=()=>document.getElementById('sensResult').textContent='✓ Settings ready — now enter them manually in your game settings.';
+document.getElementById('hudDone').onclick=()=>document.getElementById('hudResult').textContent='✓ HUD checklist progress saved for this session.';
+document.getElementById('perfDone').onclick=()=>document.getElementById('perfResult').textContent='✓ Preference selected: '+document.getElementById('graphics').value;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.p).classList.add('active')});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
